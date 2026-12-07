@@ -1,0 +1,142 @@
+:root {
+	--bg: #f5f6f1;
+	--surface: #ffffff;
+	--ink: #15201b;
+	--muted: #5b6a63;
+	--line: #d9ded6;
+	--brand: #14684c;
+	--brand-ink: #ffffff;
+	--bad: #b3261e;
+	--warn: #a15c00;
+	--good: #1b7a3d;
+	--radius: 14px;
+	--nav-height: 4rem;
+	color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #101613;
+		--surface: #19221d;
+		--ink: #edf2ee;
+		--muted: #9fb0a7;
+		--line: #2c3932;
+		--brand: #58c79c;
+		--brand-ink: #062116;
+		--bad: #ff8a80;
+		--warn: #ffb95c;
+		--good: #6fd68f;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font-family:
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		Roboto,
+		sans-serif;
+	font-size: 1.0625rem;
+	line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: clamp(1.8rem, 6vw, 2.6rem);
+	margin: 0 0 0.6rem;
+}
+
+h2 {
+	font-size: 1.35rem;
+	margin: 2.2rem 0 0.7rem;
+}
+
+p {
+	margin: 0 0 1rem;
+}
+
+a {
+	color: var(--brand);
+	text-underline-offset: 0.15em;
+}
+
+img {
+	max-width: 100%;
+}
+
+:focus-visible {
+	outline: 3px solid var(--brand);
+	outline-offset: 2px;
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 2.9rem;
+	padding: 0.6rem 1.2rem;
+	border: 2px solid var(--brand);
+	border-radius: 999px;
+	background: var(--brand);
+	color: var(--brand-ink);
+	font: inherit;
+	font-weight: 650;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.button.secondary {
+	background: transparent;
+	color: var(--brand);
+}
+
+.button.large {
+	min-height: 3.6rem;
+	padding-inline: 1.8rem;
+	font-size: 1.15rem;
+}
+
+.card {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 1.1rem;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+.small {
+	font-size: 0.9rem;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
