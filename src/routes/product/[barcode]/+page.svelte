@@ -133,7 +133,7 @@
 	<p class="muted small source">
 		Data from
 		<a href="https://world.openfoodfacts.org/product/{product.code}" rel="noopener">Open Food Facts</a
-		>{#if updated}, last updated {updated}{/if}. Spotted a mistake? You can correct it there.
+		>{#if updated}, last updated {updated}{/if}.
 	</p>
 
 	<a class="button" href="/scan">Scan another product</a>

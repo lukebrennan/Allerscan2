@@ -20,12 +20,6 @@
 			<strong>We can't check barcode {code}.</strong> Because there is no data, treat this product
 			as unknown and read the label on the pack.
 		</p>
-		<p>
-			You can help the next person by
-			<a href="https://world.openfoodfacts.org/cgi/product.pl?code={code}" rel="noopener nofollow">
-				adding it to Open Food Facts</a
-			>. It takes a couple of photos.
-		</p>
 	</div>
 {/if}
 
