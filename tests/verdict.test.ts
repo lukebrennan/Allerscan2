@@ -58,6 +58,19 @@ describe('normaliseProduct', () => {
 		expect(p.hasAllergenData).toBe(true);
 	});
 
+	it('adds allergens it finds in the ingredients that the database missed', () => {
+		const p = normaliseProduct('123456789012', {
+			product_name: 'Fudge &amp; Nut Bar',
+			allergens_tags: ['en:milk'],
+			ingredients_text_en: 'Sugar, butter, whey powder, hazelnuts. May contain sesame.'
+		});
+		expect(p.name).toBe('Fudge & Nut Bar');
+		expect(p.allergens).toEqual(['milk', 'nuts']);
+		expect(p.traces).toEqual(['sesame-seeds']);
+		expect(p.untagged).toEqual(['nuts', 'sesame-seeds']);
+		expect(p.evidence.milk).toEqual(['butter', 'whey']);
+	});
+
 	it('marks a bare record as having no allergen data', () => {
 		const p = normaliseProduct('12345678', { product_name: 'Mystery' });
 		expect(p.hasAllergenData).toBe(false);

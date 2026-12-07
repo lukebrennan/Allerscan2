@@ -1,19 +1,33 @@
 import { env } from 'cloudflare:workers';
 import { normaliseProduct, type Product } from '#lib/product.ts';
 
-const OFF_FIELDS = [
+/** Open Food Facts asks every client to identify itself. */
+export const OFF_HEADERS = { 'User-Agent': 'AllerScan/2.0 (allergen checker web app)' };
+
+/** The Open Food Facts fields that `normaliseProduct` reads. */
+export const OFF_FIELDS = [
+	'code',
 	'product_name',
 	'product_name_en',
 	'generic_name',
 	'brands',
 	'quantity',
 	'image_front_url',
+	'image_front_small_url',
+	'categories_tags',
 	'ingredients_text',
 	'ingredients_text_en',
 	'allergens_tags',
 	'traces_tags',
 	'last_modified_t'
 ].join(',');
+
+/** Where the Open Food Facts API lives. The end-to-end tests point this at a local stub. */
+export const offApi = () =>
+	(env as { OFF_API?: string }).OFF_API || 'https://world.openfoodfacts.org';
+
+/** Bumped when the shape of a cached product changes, so old rows are refetched. */
+const CACHE_VERSION = 2;
 
 /** Cached records are refreshed from Open Food Facts after a week. */
 const MAX_AGE_SECONDS = 7 * 24 * 60 * 60;
@@ -34,7 +48,8 @@ async function readCache(code: string): Promise<Product | null> {
 			.bind(code)
 			.first<{ data: string; fetched_at: number }>();
 		if (!row || now() - row.fetched_at > MAX_AGE_SECONDS) return null;
-		return JSON.parse(row.data) as Product;
+		const cached = JSON.parse(row.data) as Product & { v?: number };
+		return cached.v === CACHE_VERSION ? cached : null;
 	} catch {
 		// The cache is an optimisation. A missing table or bad row is not fatal.
 		return null;
@@ -51,7 +66,7 @@ async function writeCache(product: Product): Promise<void> {
 				 ON CONFLICT(code) DO UPDATE SET
 				   name = excluded.name, data = excluded.data, fetched_at = excluded.fetched_at`
 			)
-			.bind(product.code, product.name, JSON.stringify(product), now())
+			.bind(product.code, product.name, JSON.stringify({ ...product, v: CACHE_VERSION }), now())
 			.run();
 	} catch {
 		// See readCache.
@@ -71,10 +86,9 @@ export async function getProduct(
 
 	let response: Response;
 	try {
-		response = await fetcher(
-			`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=${OFF_FIELDS}`,
-			{ headers: { 'User-Agent': 'AllerScan/2.0 (allergen checker web app)' } }
-		);
+		response = await fetcher(`${offApi()}/api/v2/product/${code}.json?fields=${OFF_FIELDS}`, {
+			headers: OFF_HEADERS
+		});
 	} catch {
 		throw new LookupError('Open Food Facts could not be reached');
 	}
