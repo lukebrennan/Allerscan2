@@ -42,12 +42,22 @@ class Store {
 	allergens = $state<string[]>([]);
 	history = $state<HistoryEntry[]>([]);
 
-	load() {
+	/**
+	 * Loads saved data. `carried` is a list of allergens handed over in the URL
+	 * when the app is first opened from the home screen: it is used only if this
+	 * browser has never saved a choice of its own.
+	 */
+	load(carried: string[] = []) {
 		if (this.ready) return;
-		const saved = read<unknown>(ALLERGENS_KEY, []);
-		this.allergens = Array.isArray(saved)
-			? saved.filter((id): id is string => typeof id === 'string' && isAllergenId(id))
-			: [];
+		const saved = read<unknown>(ALLERGENS_KEY, null);
+		if (saved === null && carried.length > 0) {
+			this.allergens = carried.filter(isAllergenId);
+			write(ALLERGENS_KEY, this.allergens);
+		} else {
+			this.allergens = Array.isArray(saved)
+				? saved.filter((id): id is string => typeof id === 'string' && isAllergenId(id))
+				: [];
+		}
 		const history = read<unknown>(HISTORY_KEY, []);
 		this.history = Array.isArray(history) ? (history as HistoryEntry[]) : [];
 		this.ready = true;

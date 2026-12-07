@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import '../app.css';
 	import Icon from '#lib/components/Icon.svelte';
@@ -8,7 +9,19 @@
 
 	let { children }: LayoutProps = $props();
 
-	onMount(() => store.load());
+	onMount(() => {
+		const carried = page.url.searchParams.get('a');
+		store.load(carried?.split(',') ?? []);
+		// Tidy the handover parameter out of the address once it has been read.
+		if (carried !== null) goto(page.url.pathname, { replaceState: true });
+	});
+
+	// Keeps the manifest's start URL in step with the chosen allergens (see the manifest route).
+	const manifest = $derived(
+		store.allergens.length > 0
+			? `/manifest.webmanifest?a=${store.allergens.join(',')}`
+			: '/manifest.webmanifest'
+	);
 
 	const links = [
 		{ href: '/scan', label: 'Scan', icon: 'scan' },
@@ -16,6 +29,10 @@
 		{ href: '/profile', label: 'My allergens', icon: 'profile' }
 	] as const;
 </script>
+
+<svelte:head>
+	<link rel="manifest" href={manifest} />
+</svelte:head>
 
 <a class="skip" href="#main">Skip to content</a>
 
