@@ -64,6 +64,7 @@
 		Product data from <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>,
 		available under the Open Database Licence.
 	</p>
+	<p>Created by <a href="https://lukebrennan.ie">Luke Brennan</a>.</p>
 </footer>
 
 <style>

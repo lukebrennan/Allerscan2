@@ -89,7 +89,7 @@
 
 	<!-- The verdict depends on allergens saved in the browser, so it appears after load. -->
 	{#if store.ready}
-		<VerdictBanner {result} count={store.allergens.length} />
+		<VerdictBanner {result} selected={store.allergens} />
 	{:else}
 		<div class="placeholder" aria-hidden="true"></div>
 	{/if}

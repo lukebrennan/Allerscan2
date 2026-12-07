@@ -3,7 +3,7 @@
 	import type { Assessment } from '#lib/verdict.ts';
 	import Icon from './Icon.svelte';
 
-	let { result, count }: { result: Assessment; count: number } = $props();
+	let { result, selected }: { result: Assessment; selected: string[] } = $props();
 
 	const copy = $derived.by(() => {
 		switch (result.verdict) {
@@ -26,7 +26,7 @@
 				return {
 					icon: 'check' as const,
 					title: 'No match with your allergens',
-					body: `None of your ${count} selected ${count === 1 ? 'allergen is' : 'allergens are'} listed for this product. Recipes change, so still read the pack.`
+					body: `We checked for ${listLabels(selected)} and ${selected.length === 1 ? 'it is not' : 'none are'} listed for this product. Recipes change, so still read the pack.`
 				};
 			case 'unknown':
 				return {
