@@ -49,7 +49,7 @@ npm run preview   # run the production build locally
 
 ## Deploying
 
-1. Create the database and copy the id it prints into `wrangler.jsonc`:
+1. Create the database and put the id it prints into `wrangler.jsonc`, replacing the existing one:
    ```bash
    npx wrangler d1 create allerscan
    ```
