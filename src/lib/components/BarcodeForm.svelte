@@ -1,27 +1,34 @@
 <script lang="ts">
-	let { invalid = false }: { invalid?: boolean } = $props();
+	interface Props {
+		invalid?: boolean;
+		value?: string;
+		label?: string;
+	}
+	let { invalid = false, value = '', label = 'Or type a barcode or product name' }: Props = $props();
 </script>
 
-<!-- A plain GET form, so looking up a barcode works before JavaScript loads. -->
-<form class="lookup" action="/lookup" method="get">
-	<label for="code">Or type the barcode number</label>
+<!-- A plain GET form, so looking a product up works before JavaScript loads. -->
+<form class="lookup" action="/lookup" method="get" role="search">
+	<label for="q">{label}</label>
 	<div class="row">
 		<input
-			id="code"
-			name="code"
-			inputmode="numeric"
+			id="q"
+			name="q"
+			type="search"
 			autocomplete="off"
-			placeholder="e.g. 5000159461122"
-			pattern="[0-9 ]{'{'}8,17{'}'}"
+			enterkeyhint="search"
+			placeholder="e.g. 5000159461122 or oat milk"
+			maxlength="80"
 			required
-			aria-describedby={invalid ? 'code-error' : undefined}
+			{value}
+			aria-describedby={invalid ? 'q-error' : undefined}
 			aria-invalid={invalid}
 		/>
 		<button class="button secondary" type="submit">Check</button>
 	</div>
 	{#if invalid}
-		<p id="code-error" class="error">
-			That isn't a valid barcode. Enter the 8 to 14 digits printed under the bars.
+		<p id="q-error" class="error">
+			That isn't a valid barcode. Enter the 8 to 14 digits printed under the bars, or a product name.
 		</p>
 	{/if}
 </form>

@@ -2,6 +2,7 @@
 	import { untrack } from 'svelte';
 	import { page } from '$app/state';
 	import { allergenLabel, listLabels } from '#lib/allergens.ts';
+	import Alternatives from '#lib/components/Alternatives.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import VerdictBanner from '#lib/components/VerdictBanner.svelte';
 	import { displayName } from '#lib/product.ts';
@@ -123,11 +124,33 @@
 		{/if}
 	</section>
 
+	{#if Object.keys(product.evidence).length > 0}
+		<section>
+			<h2>Found in the ingredients</h2>
+			<p class="muted small">
+				AllerScan reads the ingredients list itself as a second check on the database.
+				{#if product.untagged.length > 0}
+					It found {listLabels(product.untagged)}, which the database had not tagged.
+				{/if}
+			</p>
+			<dl class="evidence">
+				{#each Object.entries(product.evidence) as [id, terms] (id)}
+					<dt>{allergenLabel(id)}</dt>
+					<dd>{terms.join(', ')}</dd>
+				{/each}
+			</dl>
+		</section>
+	{/if}
+
 	{#if product.ingredients}
 		<section>
 			<h2>Ingredients</h2>
 			<p class="ingredients">{product.ingredients}</p>
 		</section>
+	{/if}
+
+	{#if store.ready && (result.verdict === 'contains' || result.verdict === 'may-contain')}
+		<Alternatives code={product.code} avoid={store.allergens} />
 	{/if}
 
 	<p class="muted small source">
@@ -193,6 +216,19 @@
 	}
 	.chips li.mine::before {
 		content: '! ';
+	}
+	.evidence {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 0.3rem 1rem;
+		margin: 0;
+	}
+	.evidence dt {
+		font-weight: 650;
+	}
+	.evidence dd {
+		margin: 0;
+		color: var(--muted);
 	}
 	.ingredients {
 		white-space: pre-line;
