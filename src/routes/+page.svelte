@@ -11,7 +11,11 @@
 	const faqs = [
 		{
 			q: 'How does AllerScan check a product?',
-			a: 'It reads the barcode, looks the product up on Open Food Facts, and compares the allergens declared on the label with the ones you have chosen to avoid.'
+			a: 'It reads the barcode, looks the product up on Open Food Facts, and compares the allergens declared on the label with the ones you have chosen to avoid. It also reads the ingredients list itself as a second check.'
+		},
+		{
+			q: 'What if a product is not in the database?',
+			a: 'Take a photo of the ingredients list with the label checker. AllerScan reads the text from the photo on your device and checks it against your allergens.'
 		},
 		{
 			q: 'Which allergens can it check for?',
@@ -58,7 +62,7 @@
 
 <Seo
 	title="AllerScan: Free Food Allergen Barcode Scanner"
-	description="Scan a food barcode with your phone and instantly check it against your allergens. Covers all 14 major allergens and 'may contain' warnings. Free, no account."
+	description="Scan a food barcode, search by name or photograph the label, and instantly check a product against your allergens. Covers all 14 major allergens. Free, no account."
 	{schema}
 />
 
@@ -82,8 +86,8 @@
 			<span>Pick what you avoid from the 14 major food allergens. It stays on your device.</span>
 		</li>
 		<li class="card">
-			<strong>Scan the barcode</strong>
-			<span>Use your phone camera in the shop or at home. No app to install.</span>
+			<strong>Scan or search</strong>
+			<span>Scan the barcode with your phone camera, or search for the product by name.</span>
 		</li>
 		<li class="card">
 			<strong>Get a clear answer</strong>
@@ -100,6 +104,30 @@
 		{/each}
 	</ul>
 	<p><a href="/profile">Set your allergens</a> to personalise every result.</p>
+</section>
+
+<section>
+	<h2>More than a barcode lookup</h2>
+	<ul class="features">
+		<li class="card">
+			<strong>Ingredient analyser</strong>
+			<span>
+				AllerScan reads the ingredients list itself, so it catches allergens behind names like
+				whey, semolina or tahini.
+			</span>
+		</li>
+		<li class="card">
+			<strong><a href="/label">Label photo checker</a></strong>
+			<span>
+				Product not in the database? Photograph the ingredients on the pack and check them on
+				the spot.
+			</span>
+		</li>
+		<li class="card">
+			<strong>Safer alternatives</strong>
+			<span>When a product doesn't suit you, see similar products that list none of your allergens.</span>
+		</li>
+	</ul>
 </section>
 
 {#if data.recent.length > 0}
@@ -149,6 +177,21 @@
 		display: grid;
 		gap: 0.2rem;
 	}
+	.features {
+		list-style: none;
+		display: grid;
+		gap: 0.7rem;
+		padding: 0;
+		margin: 0;
+	}
+	.features li {
+		display: grid;
+		gap: 0.2rem;
+		align-content: start;
+	}
+	.features span {
+		color: var(--muted);
+	}
 	.steps strong::before {
 		content: counter(step) '. ';
 		color: var(--brand);
@@ -178,7 +221,8 @@
 		margin: 0.6rem 0 0;
 	}
 	@media (min-width: 44rem) {
-		.steps {
+		.steps,
+		.features {
 			grid-template-columns: repeat(3, 1fr);
 		}
 	}

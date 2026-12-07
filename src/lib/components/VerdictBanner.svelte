@@ -3,7 +3,13 @@
 	import type { Assessment } from '#lib/verdict.ts';
 	import Icon from './Icon.svelte';
 
-	let { result, selected }: { result: Assessment; selected: string[] } = $props();
+	interface Props {
+		result: Assessment;
+		selected: string[];
+		/** Offer the label checker when there is no data. Off on the label checker itself. */
+		labelLink?: boolean;
+	}
+	let { result, selected, labelLink = true }: Props = $props();
 
 	const copy = $derived.by(() => {
 		switch (result.verdict) {
@@ -51,6 +57,8 @@
 		<p class="body">{copy.body}</p>
 		{#if result.verdict === 'no-profile'}
 			<a class="button" href="/profile">Set my allergens</a>
+		{:else if result.verdict === 'unknown' && labelLink}
+			<a class="button" href="/label">Check a photo of the label</a>
 		{/if}
 	</div>
 </div>

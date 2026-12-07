@@ -118,6 +118,8 @@
 
 <BarcodeForm />
 
+<p class="muted small">No barcode? <a href="/label">Check a photo of the ingredients label</a>.</p>
+
 <style>
 	.viewfinder {
 		position: relative;

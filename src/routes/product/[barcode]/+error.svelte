@@ -24,12 +24,18 @@
 {/if}
 
 <p class="actions">
-	<a class="button" href="/scan">Scan another product</a>
+	{#if missing}
+		<a class="button" href="/label">Check a photo of the label</a>
+	{/if}
+	<a class="button secondary" href="/scan">Scan another product</a>
 </p>
 <BarcodeForm />
 
 <style>
 	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
 		margin: 1.2rem 0;
 	}
 </style>

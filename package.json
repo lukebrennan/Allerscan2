@@ -17,9 +17,12 @@
 		"deploy": "vite build && wrangler deploy",
 		"types": "wrangler types src/worker-configuration.d.ts",
 		"db:local": "wrangler d1 migrations apply allerscan --local",
-		"db:remote": "wrangler d1 migrations apply allerscan --remote"
+		"db:remote": "wrangler d1 migrations apply allerscan --remote",
+		"test:e2e": "rm -rf .wrangler/state && cp tests/e2e/dev.vars .dev.vars && vite build && playwright test",
+		"posttest:e2e": "rm -f .dev.vars"
 	},
 	"devDependencies": {
+		"@playwright/test": "^1.63.0",
 		"@sveltejs/adapter-cloudflare": "^9.0.1",
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
@@ -32,6 +35,7 @@
 	},
 	"dependencies": {
 		"barcode-detector": "^3.2.5",
+		"tesseract.js": "^7.0.0",
 		"zxing-wasm": "^3.1.8"
 	}
 }

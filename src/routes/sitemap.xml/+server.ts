@@ -7,6 +7,7 @@ export const GET: RequestHandler = async ({ url }) => {
 	const entries = [
 		`<url><loc>${url.origin}/</loc></url>`,
 		`<url><loc>${url.origin}/scan</loc></url>`,
+		`<url><loc>${url.origin}/label</loc></url>`,
 		...products.map(
 			(p) =>
 				`<url><loc>${url.origin}/product/${p.code}</loc><lastmod>${new Date(p.fetched_at * 1000).toISOString().slice(0, 10)}</lastmod></url>`
