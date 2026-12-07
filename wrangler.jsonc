@@ -8,8 +8,7 @@
 		{
 			"binding": "DB",
 			"database_name": "allerscan",
-			// Replace with the id printed by `npx wrangler d1 create allerscan`.
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			"database_id": "234fd851-04b7-4896-a6cb-d8372b2aaf1c",
 			"migrations_dir": "migrations"
 		}
 	]
