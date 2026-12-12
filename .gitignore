@@ -32,3 +32,9 @@ src/worker-configuration.d.ts
 # Playwright
 /test-results
 /playwright-report
+
+# Android wrapper: only the Bubblewrap config is tracked
+/android/*
+!/android/twa-manifest.json
+*.keystore
+*.apk

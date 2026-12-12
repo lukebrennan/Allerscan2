@@ -113,6 +113,18 @@ Or let CI deploy every push to `main` once the tests pass, by adding two reposit
 
 To deploy to a different Cloudflare account, create a database with `npx wrangler d1 create allerscan` and put its id into `wrangler.jsonc`.
 
+## Android app
+
+The Android app is a Trusted Web Activity: a thin wrapper that opens the live site full screen, so the app and the web app always stay in sync. The wrapper is generated with [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap) from `android/twa-manifest.json`, and `static/.well-known/assetlinks.json` links the site to the app's signing certificate.
+
+```bash
+cd android
+npx @bubblewrap/cli update
+npx @bubblewrap/cli build
+```
+
+The signing keystore is not in the repository.
+
 ## Data and disclaimer
 
 Product data comes from [Open Food Facts](https://world.openfoodfacts.org) and is available under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/). It is crowd-sourced and can be wrong or out of date.

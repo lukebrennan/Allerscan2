@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "ie.lukebrennan.allerscan",
+      "sha256_cert_fingerprints": [
+        "06:44:90:53:7B:85:35:9D:44:83:80:9C:E7:00:2E:E1:B0:1C:5F:EA:BC:11:BB:E4:50:5D:B5:BF:2D:6F:C5:97"
+      ]
+    }
+  }
+]
